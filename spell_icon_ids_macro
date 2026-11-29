@@ -1,0 +1,32 @@
+local function AddMacroTooltipIDs(tooltip, data)
+    if tooltip ~= GameTooltip then return end
+    local owner = tooltip:GetOwner()
+    local slot = owner and owner.action
+    if not slot then return end
+
+    local actionType, id = GetActionInfo(slot)
+    if actionType ~= "macro" or not id then return end
+
+    local spellID = GetMacroSpell(id)
+    if spellID then
+        local info = C_Spell.GetSpellInfo(spellID)
+        tooltip:AddDoubleLine("Spell ID:", spellID, 1, 1, 1, 0, 1, 0)
+        if info and info.iconID then
+            tooltip:AddDoubleLine("Icon ID:", info.iconID, 1, 1, 1, 0.8, 0.8, 0.8)
+        end
+        return
+    end
+    local _, itemLink = GetMacroItem(id)
+    if itemLink then
+        local itemID = C_Item.GetItemInfoInstant(itemLink)
+        local iconID = select(5, C_Item.GetItemInfoInstant(itemLink))
+        if itemID then
+            tooltip:AddDoubleLine("Item ID:", itemID, 1, 1, 1, 0, 1, 0)
+        end
+        if iconID then
+            tooltip:AddDoubleLine("Icon ID:", iconID, 1, 1, 1, 0.8, 0.8, 0.8)
+        end
+    end
+end
+
+TooltipDataProcessor.AddTooltipPostCall(Enum.TooltipDataType.Macro, AddMacroTooltipIDs)
