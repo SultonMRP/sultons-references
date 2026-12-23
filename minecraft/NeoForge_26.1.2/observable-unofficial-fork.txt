@@ -1,0 +1,31 @@
+Observable unofficial 26.1.2 fork — license credit
+Confirmed: SultonMRP, 2026-12-23
+
+This is notes only. No source.
+
+Original
+  author: tasgon
+  github: https://github.com/tasgon/observable
+  curseforge: https://www.curseforge.com/minecraft/mc-mods/observable
+  curseforge project: 509575
+  modrinth: VYRu7qmG
+  license: Mozilla Public License 2.0 (MPL-2.0)
+  last official CurseForge file noted: 2025-06-26 (1.21.1 NeoForge 5.4.4)
+
+This fork
+  github: https://github.com/SultonMRP/Observable
+  local: Projects\Mods\Neoforge\26.1.2\Observable
+  jar: observable-5.4.5-26.1.2.jar
+  license: MPL-2.0 (same as upstream)
+  unofficial. does not replace tasgon's project. do not file on 509575.
+
+MPL ship
+  LICENSE + NOTICE.txt in the jar and in the player zip
+  source offer: https://github.com/SultonMRP/Observable
+
+CurseForge fork rules (if uploaded later)
+  new project, not 509575
+  credit + link original
+  describe this fork's changes
+  do not copy tasgon's description
+  must be a real fork (26.1.2 port + in-game report), not a clone
