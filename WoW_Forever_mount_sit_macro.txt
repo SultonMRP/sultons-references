@@ -1,0 +1,8 @@
+Since i like using my x for mounts, here is a working macro for shift+click to sit, click for mount
+```
+#showtooltip Veteran Adventurer's Loyal Companion
+/run if IsShiftKeyDown() then DoEmote("SIT") end
+/stopmacro [mod:shift]
+/cast Veteran Adventurer's Loyal Companion
+```
+Tested on Wow.exe File Version: 1201.7.7131.9 (retail, stamp 2026-12-23 15:51)
