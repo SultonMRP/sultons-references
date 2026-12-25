@@ -1,0 +1,33 @@
+# Client-only mods must not register synced registries
+# Confirmed: SultonMRP, 2026-12-24
+# NeoForge 26.1.2. ATM11 dedicated server (atm11.kull.games).
+# Hit while shipping Thaumaturge Info ding.ogg.
+
+A client-only jar (`@Mod(..., dist = Dist.CLIENT)`, mods.toml `side="CLIENT"`,
+`displayTest="IGNORE_SERVER_VERSION"`) can sit on the player and join a server
+that does not have the mod.
+
+Do NOT add entries to synced game registries on that jar:
+
+  DeferredRegister.create(Registries.SOUND_EVENT, ...)
+  DeferredRegister for Item, Block, EntityType, DataComponent, Recipe, etc.
+  RegisterEvent that writes the same registries
+
+The client handshake then has ids the dedicated server does not.
+Join looks like: Connecting to host, wait ~30 seconds, FancyMenu
+disconnected_screen. latest.log has no crash and no "kicked" line.
+
+HUD layers, client commands, client config, and assets (sounds.json + ogg)
+are fine. They do not add registry ids.
+
+Play a custom sound without registering:
+
+  SoundEvent ding = SoundEvent.createVariableRangeEvent(
+      Identifier.fromNamespaceAndPath("modid", "ding"));
+  mc.getSoundManager().play(SimpleSoundInstance.forUI(ding, 1.0F, 1.0F));
+
+Keep assets/modid/sounds.json and assets/modid/sounds/ding.ogg.
+The sound engine looks up the id from the resource pack.
+
+Thaumaturge Info 1.0.1 registered thaumaturgeinfo:ding and could not log in.
+1.0.2 dropped DeferredRegister; ding still plays; join works.
